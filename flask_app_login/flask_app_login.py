@@ -96,4 +96,4 @@ if __name__ == '__main__':
                  (USERNAME TEXT PRIMARY KEY NOT NULL, HASH TEXT NOT NULL);''')
     conn.commit()
     conn.close()
-    app.run(host='0.0.0.0', port=5556, ssl_context='adhoc')
+    app.run(host='0.0.0.0', port=5556, ssl_context='adhoc', threaded=False)

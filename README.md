@@ -8,3 +8,12 @@
 1. Clone deze repository op de CML Linux-server naar `/home/cisco/flask_deployment`.
 2. Voer `./prep.sh` uit om de mappen, Python `venv` en dependencies klaar te zetten.
 3. Start beide applicaties vanuit de `venv`.
+
+## Deel 2 - Deployment met Docker
+### Images bouwen
+- `docker build -t flask-app-image ./flask_app`
+- `docker build -t flask-app-login-image ./flask_app_login`
+
+### Containers starten
+- `docker run -d --name flask-app -p 5555:5555 flask-app-image`
+- `docker run -d --name flask-app-login -p 5556:5556 flask-app-login-image`
